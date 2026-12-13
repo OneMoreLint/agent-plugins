@@ -23,5 +23,5 @@ The comment covers the next line of code (past blank lines, comments and attribu
 
 ## Reference
 
-- Config: `korsai.toml` at the workspace root.
+- Config: `[workspace.metadata.korsai]` in the root `Cargo.toml` (`[package.metadata.korsai]` in a single package).
 - Rules: https://github.com/OneMoreLint/korsai/tree/main/docs/rules
