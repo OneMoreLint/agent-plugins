@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Plugin manifests agree
+        run: |
+          set -eu
+          for field in name version description; do
+            root=$(jq -r ".$field" plugin.json)
+            claude=$(jq -r ".$field" .claude-plugin/plugin.json)
+            if [ "$root" != "$claude" ]; then
+              echo "plugin.json and .claude-plugin/plugin.json disagree on $field: '$root' vs '$claude'"
+              exit 1
+            fi
+          done
+          entry=$(jq -c '.plugins[] | select(.name == "onemorelint") | [.name, .description]' .claude-plugin/marketplace.json)
+          expected=$(jq -c '[.name, .description]' plugin.json)
+          if [ "$entry" != "$expected" ]; then
+            echo "the marketplace entry disagrees with plugin.json: $entry vs $expected"
+            exit 1
+          fi
+      - name: Skill frontmatter
+        run: |
+          set -eu
+          for skill in skills/*/SKILL.md; do
+            dir=$(basename "$(dirname "$skill")")
+            name=$(sed -n 's/^name: //p' "$skill" | head -1)
+            [ "$name" = "$dir" ] || { echo "$skill: name '$name' does not match its directory"; exit 1; }
+            grep -q '^description: .' "$skill" || { echo "$skill: no description"; exit 1; }
+          done

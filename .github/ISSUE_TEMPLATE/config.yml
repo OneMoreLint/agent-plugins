@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: False positive in tsuka (TypeScript)
+    url: https://github.com/OneMoreLint/tsuka/issues/new?template=false-positive.yml
+    about: tsuka reports code that is fine.
+  - name: False positive in korsai (Rust)
+    url: https://github.com/OneMoreLint/korsai/issues/new?template=false-positive.yml
+    about: korsai reports code that is fine.
+  - name: False positive in kotachi (Kotlin)
+    url: https://github.com/OneMoreLint/kotachi/issues/new?template=false-positive.yml
+    about: kotachi reports code that is fine.

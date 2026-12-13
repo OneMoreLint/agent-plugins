@@ -1,0 +1,12 @@
+{
+  "name": "onemorelint",
+  "description": "Agent plugins for the OneMoreLint linters",
+  "owner": { "name": "OneMoreLint", "url": "https://github.com/OneMoreLint" },
+  "plugins": [
+    {
+      "name": "onemorelint",
+      "source": "./",
+      "description": "Run the OneMoreLint linters (tsuka for TypeScript, korsai for Rust, kotachi for Kotlin) and fix what they find."
+    }
+  ]
+}

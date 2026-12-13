@@ -1,0 +1,82 @@
+name: "Agent behaves wrong"
+description: "The plugin made an agent do the wrong thing: a workaround instead of a fix, a suppression without cause, a broken setup"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a finding that is wrong, report it to the linter instead: [tsuka](https://github.com/OneMoreLint/tsuka/issues/new?template=false-positive.yml), [korsai](https://github.com/OneMoreLint/korsai/issues/new?template=false-positive.yml) or [kotachi](https://github.com/OneMoreLint/kotachi/issues/new?template=false-positive.yml).
+
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      options:
+        - "Claude Code"
+        - "Codex"
+        - "Antigravity"
+        - "Other"
+    validations:
+      required: true
+
+  - type: input
+    id: agent-version
+    attributes:
+      label: Agent version
+      description: "Output of `claude --version`, `codex --version` or `agy --version`."
+      placeholder: "2.1.346 (Claude Code)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      options:
+        - "setup"
+        - "lint"
+    validations:
+      required: true
+
+  - type: input
+    id: linter
+    attributes:
+      label: Linter and version
+      description: "Output of `tsuka --version`, `korsai --version` or `kotachi --version`."
+      placeholder: "tsuka 0.2.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: asked
+    attributes:
+      label: What you asked
+      description: "Your prompt, or the change the agent was making when it ran the linter."
+    validations:
+      required: true
+
+  - type: textarea
+    id: did
+    attributes:
+      label: What the agent did
+      description: "The edit, suppression or command, with the finding it was acting on. Paste the relevant part of the transcript."
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What it should have done
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: "I am on the latest plugin version (`claude plugin update onemorelint`, or reinstall in Codex and Antigravity)."
+          required: true
+        - label: "The code and transcript here are mine to share. Issues are public."
+          required: true
