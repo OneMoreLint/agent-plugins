@@ -16,7 +16,7 @@ One plugin, `onemorelint`, that teaches coding agents to run the OneMoreLint lin
 
 The three linters share one output contract, so one plugin covers them all. It has two skills:
 
-- `setup` installs the linter the project needs (a dev dependency for tsuka, Homebrew or the installer for korsai and kotachi) and checks that it runs. In Claude Code: `/onemorelint:setup`, or `/onemorelint:setup tsuka` for one linter.
+- `setup` installs the linter the project needs (a dev dependency for tsuka, Homebrew or the installer for korsai and kotachi) and checks that it runs. Run it again to update: it compares each installed linter with the latest release. In Claude Code: `/onemorelint:setup`, or `/onemorelint:setup tsuka` for one linter.
 - `lint` runs the right linter, fixes findings as their `fix` says, and suppresses one with a reason only when its `legit_if` holds. It never hides findings in a baseline or the config unless you ask, and it never games a check with fake uses, wrappers or looser types. When a finding is wrong, it says why in the suppression and offers to report the false positive, with `gh` or as a prefilled issue link. Agents use it on their own after changing code; in Claude Code you can also call `/onemorelint:lint`.
 
 In Codex, pick them from `/skills`. In Codex and Antigravity alike, asking in plain words works too ("set up tsuka", "lint this for slop").
