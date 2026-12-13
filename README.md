@@ -5,6 +5,7 @@
   <a href="#install"><img src="https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Codex%20%7C%20Antigravity-8a63d2" alt="Claude Code, Codex and Antigravity"></a>
   <a href="https://www.npmjs.com/package/@onemorelint/tsuka"><img src="https://img.shields.io/npm/v/@onemorelint/tsuka?label=tsuka" alt="tsuka on npm"></a>
   <a href="https://github.com/OneMoreLint/korsai/releases/latest"><img src="https://img.shields.io/github/v/release/OneMoreLint/korsai?label=korsai" alt="korsai release"></a>
+  <a href="https://github.com/OneMoreLint/kotachi/releases/latest"><img src="https://img.shields.io/github/v/release/OneMoreLint/kotachi?label=kotachi" alt="kotachi release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
 
