@@ -46,9 +46,9 @@ agy plugin install https://github.com/OneMoreLint/agent-plugins
 
 ### 2. Set up the linters
 
-| Claude Code | Codex | Antigravity |
-|---|---|---|
-| `/onemorelint:setup` | `$onemorelint:setup` | ask "set up OneMoreLint" |
+| Claude Code, Antigravity | Codex |
+|---|---|
+| `/onemorelint:setup` | `$onemorelint:setup` |
 
 The agent finds the languages in the project, installs each linter it needs (tsuka as a dev dependency, korsai and kotachi with Homebrew or their installer) and runs it once. `/onemorelint:setup tsuka` (`$onemorelint:setup tsuka` in Codex) sets up one linter.
 
@@ -58,9 +58,9 @@ Run it again later to update. It compares each install with the latest release a
 
 After the agent changes TypeScript, Rust or Kotlin code, it runs the linter and works through the findings without being asked. To run it yourself:
 
-| Claude Code | Codex | Antigravity |
-|---|---|---|
-| `/onemorelint:lint` | `$onemorelint:lint` | ask "lint this for slop" |
+| Claude Code, Antigravity | Codex |
+|---|---|
+| `/onemorelint:lint` | `$onemorelint:lint` |
 
 ## What the agent does with a finding
 
