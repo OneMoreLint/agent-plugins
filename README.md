@@ -2,27 +2,18 @@
 
 <p>
   <a href="https://github.com/OneMoreLint/agent-plugins/actions/workflows/ci.yml"><img src="https://github.com/OneMoreLint/agent-plugins/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="#install"><img src="https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Codex%20%7C%20Antigravity-8a63d2" alt="Claude Code, Codex and Antigravity"></a>
+  <a href="#get-started"><img src="https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Codex%20%7C%20Antigravity-8a63d2" alt="Claude Code, Codex and Antigravity"></a>
   <a href="https://www.npmjs.com/package/@onemorelint/tsuka"><img src="https://img.shields.io/npm/v/@onemorelint/tsuka?label=tsuka" alt="tsuka on npm"></a>
   <a href="https://github.com/OneMoreLint/korsai/releases/latest"><img src="https://img.shields.io/github/v/release/OneMoreLint/korsai?label=korsai" alt="korsai release"></a>
   <a href="https://github.com/OneMoreLint/kotachi/releases/latest"><img src="https://img.shields.io/github/v/release/OneMoreLint/kotachi?label=kotachi" alt="kotachi release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
 
-One plugin, `onemorelint`, that teaches coding agents to run the OneMoreLint linters and act on what they report:
+The `onemorelint` plugin teaches Claude Code, Codex and Antigravity to run the OneMoreLint linters and fix what they find: [tsuka](https://github.com/OneMoreLint/tsuka) for TypeScript, [korsai](https://github.com/OneMoreLint/korsai) for Rust and [kotachi](https://github.com/OneMoreLint/kotachi) for Kotlin.
 
-- [tsuka](https://github.com/OneMoreLint/tsuka) for TypeScript;
-- [korsai](https://github.com/OneMoreLint/korsai) for Rust;
-- [kotachi](https://github.com/OneMoreLint/kotachi) for Kotlin.
+## Get started
 
-The three linters share one output contract, so one plugin covers them all. It has two skills:
-
-- `setup` installs the linter the project needs (a dev dependency for tsuka, Homebrew or the installer for korsai and kotachi) and checks that it runs. Run it again to update: it compares each installed linter with the latest release. In Claude Code: `/onemorelint:setup`, or `/onemorelint:setup tsuka` for one linter.
-- `lint` runs the right linter, fixes findings as their `fix` says, and suppresses one with a reason only when its `legit_if` holds. It never hides findings in a baseline or the config unless you ask, and it never games a check with fake uses, wrappers or looser types. When a finding is wrong, it says why in the suppression and offers to report the false positive, with `gh` or as a prefilled issue link. Agents use it on their own after changing code; in Claude Code you can also call `/onemorelint:lint`.
-
-In Codex, pick them from `/skills`. In Codex and Antigravity alike, asking in plain words works too ("set up tsuka", "lint this for slop").
-
-## Install
+### 1. Install the plugin
 
 **Claude Code**
 
@@ -30,12 +21,7 @@ In Codex, pick them from `/skills`. In Codex and Antigravity alike, asking in pl
 claude plugin install onemorelint --marketplace OneMoreLint/agent-plugins
 ```
 
-Or inside a session:
-
-```
-/plugin marketplace add OneMoreLint/agent-plugins
-/plugin install onemorelint@onemorelint
-```
+In a session: `/plugin marketplace add OneMoreLint/agent-plugins`, then `/plugin install onemorelint@onemorelint`.
 
 **Codex**
 
@@ -43,7 +29,7 @@ Or inside a session:
 codex plugin marketplace add OneMoreLint/agent-plugins && codex plugin add onemorelint@onemorelint
 ```
 
-Or inside a session: run `/plugins`, choose Add Marketplace, enter `OneMoreLint/agent-plugins`, then select `onemorelint` and press Enter.
+In a session: `/plugins`, then Add Marketplace, `OneMoreLint/agent-plugins`, and `onemorelint`.
 
 **Antigravity**
 
@@ -51,7 +37,35 @@ Or inside a session: run `/plugins`, choose Add Marketplace, enter `OneMoreLint/
 agy plugin install https://github.com/OneMoreLint/agent-plugins
 ```
 
-**Other agents** that read [Agent Skills](https://agentskills.io): copy `skills/setup` and `skills/lint` into the agent's skills directory, for example `.agents/skills/` in your project.
+**Other agents** that read [Agent Skills](https://agentskills.io): copy `skills/setup` and `skills/lint` into the agent's skills directory, such as `.agents/skills/` in your project.
+
+### 2. Set up the linters
+
+| Claude Code | Codex and Antigravity |
+|---|---|
+| `/onemorelint:setup` | ask "set up OneMoreLint" |
+
+The agent finds the languages in the project, installs each linter it needs (tsuka as a dev dependency, korsai and kotachi with Homebrew or their installer) and runs it once. `/onemorelint:setup tsuka` sets up one linter.
+
+Run it again later to update. It compares each install with the latest release and asks before it updates.
+
+### 3. Keep coding
+
+After the agent changes TypeScript, Rust or Kotlin code, it runs the linter and works through the findings without being asked. To run it yourself:
+
+| Claude Code | Codex and Antigravity |
+|---|---|
+| `/onemorelint:lint` | ask "lint this for slop" |
+
+Codex and Antigravity have no slash command for a plugin's skill. They pick the skill from what you ask.
+
+## What the agent does with a finding
+
+- Makes the change that the finding's `fix` names, then builds and runs the tests.
+- Keeps code that the finding's `legit_if` describes, and suppresses the finding with the reason.
+- Calls a finding wrong only when it can point to the false `evidence` line or the test that the fix breaks. It puts that proof in the suppression and offers to report the false positive, with `gh` or as a prefilled issue link.
+- Never makes a finding go away with renames, extra wrappers, fake uses or looser types, and never touches the baseline, the config or `--ignore` unless you ask.
+- Asks you when a fix reaches past its task, or when it cannot tell which case applies.
 
 ## Layout
 
@@ -61,7 +75,7 @@ The repository root is the plugin. All three agents read the same `skills/` dire
 plugin.json                      # Codex and Antigravity
 .claude-plugin/plugin.json       # Claude Code
 .claude-plugin/marketplace.json  # Claude Code and Codex
-skills/setup/SKILL.md            # install and first run, per linter
+skills/setup/SKILL.md            # install, update and first run, per linter
 skills/lint/
   SKILL.md                       # the loop every linter shares
   references/<linter>.md         # invocation and suppression syntax per linter
