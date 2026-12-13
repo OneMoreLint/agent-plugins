@@ -21,7 +21,12 @@ The `onemorelint` plugin teaches Claude Code, Codex and Antigravity to run the O
 claude plugin install onemorelint --marketplace OneMoreLint/agent-plugins
 ```
 
-In a session: `/plugin marketplace add OneMoreLint/agent-plugins`, then `/plugin install onemorelint@onemorelint`.
+Or in a session:
+
+```
+/plugin marketplace add OneMoreLint/agent-plugins
+/plugin install onemorelint@onemorelint
+```
 
 **Codex**
 
