@@ -50,7 +50,7 @@ agy plugin install https://github.com/OneMoreLint/agent-plugins
 |---|---|
 | `/onemorelint:setup` | `$onemorelint:setup` |
 
-The agent finds the languages in the project, installs each linter it needs (tsuka as a dev dependency, korsai and kotachi with Homebrew or their installer) and runs it once. `/onemorelint:setup tsuka` (`$onemorelint:setup tsuka` in Codex) sets up one linter.
+The agent finds the languages in the project, installs each linter it needs (tsuka as a dev dependency, kotachi as a Gradle plugin if you agree to the change in `settings.gradle.kts`, korsai and kotachi otherwise with Homebrew or their installer) and runs it once. `/onemorelint:setup tsuka` (`$onemorelint:setup tsuka` in Codex) sets up one linter.
 
 Run it again later to update. It compares each install with the latest release and asks before it updates.
 

@@ -47,7 +47,7 @@ Close a finding with a real fix, a suppression with a true reason, or a question
 - `export`, `pub` or `public` on code that is not public API, or an entry point export for it;
 - moving code under a path the linter skips (`generated/`, `vendor/`, test directories), or marking it `@generated`;
 - looser types (`any`, `unknown`, `Any`) or casts that hide what the checker sees;
-- `--only`, `--ignore`, `--profile` or `--baseline` without the user asking, or an edit to `tsuka.toml`, `kotachi.toml` or korsai's settings (`[workspace.metadata.korsai]` in `Cargo.toml`);
+- `--only`, `--ignore`, `--profile` or `--baseline` without the user asking, or an edit to `tsuka.toml`, kotachi's settings (`kotachi.toml`, or the `kotachi { }` block in `settings.gradle(.kts)`) or korsai's settings (`[workspace.metadata.korsai]` in `Cargo.toml`);
 - a suppression whose reason is made up, vague ("needed", "intentional") or only restates the rule.
 
 If the honest fix is too big for now, say so and leave the finding open.

@@ -1,7 +1,7 @@
 {
   "name": "onemorelint",
   "displayName": "OneMoreLint",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Run the OneMoreLint linters (tsuka for TypeScript, korsai for Rust, kotachi for Kotlin) and fix what they find.",
   "author": { "name": "OneMoreLint", "url": "https://github.com/OneMoreLint" },
   "homepage": "https://github.com/OneMoreLint/agent-plugins",
