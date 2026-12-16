@@ -1,15 +1,16 @@
 # OneMoreLint agent plugins
 
 <p>
-  <a href="https://github.com/OneMoreLint/agent-plugins/actions/workflows/ci.yml"><img src="https://github.com/OneMoreLint/agent-plugins/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/PfauLabs/agent-plugins/actions/workflows/ci.yml"><img src="https://github.com/PfauLabs/agent-plugins/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="#get-started"><img src="https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Codex%20%7C%20Antigravity-8a63d2" alt="Claude Code, Codex and Antigravity"></a>
   <a href="https://www.npmjs.com/package/@onemorelint/tsuka"><img src="https://img.shields.io/npm/v/@onemorelint/tsuka?label=tsuka" alt="tsuka on npm"></a>
-  <a href="https://github.com/OneMoreLint/korsai/releases/latest"><img src="https://img.shields.io/github/v/release/OneMoreLint/korsai?label=korsai" alt="korsai release"></a>
-  <a href="https://github.com/OneMoreLint/kotachi/releases/latest"><img src="https://img.shields.io/github/v/release/OneMoreLint/kotachi?label=kotachi" alt="kotachi release"></a>
+  <a href="https://github.com/PfauLabs/korsai/releases/latest"><img src="https://img.shields.io/github/v/release/PfauLabs/korsai?label=korsai" alt="korsai release"></a>
+  <a href="https://github.com/PfauLabs/kotachi/releases/latest"><img src="https://img.shields.io/github/v/release/PfauLabs/kotachi?label=kotachi" alt="kotachi release"></a>
+  <a href="https://github.com/PfauLabs/jakiri/releases/latest"><img src="https://img.shields.io/github/v/release/PfauLabs/jakiri?label=jakiri" alt="jakiri release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
 
-The `onemorelint` plugin teaches Claude Code, Codex and Antigravity to run the OneMoreLint linters and fix what they find: [tsuka](https://github.com/OneMoreLint/tsuka) for TypeScript, [korsai](https://github.com/OneMoreLint/korsai) for Rust and [kotachi](https://github.com/OneMoreLint/kotachi) for Kotlin.
+The `onemorelint` plugin teaches Claude Code, Codex and Antigravity to run the OneMoreLint linters and fix what they find: [tsuka](https://github.com/PfauLabs/tsuka) for TypeScript, [korsai](https://github.com/PfauLabs/korsai) for Rust, [kotachi](https://github.com/PfauLabs/kotachi) for Kotlin and [jakiri](https://github.com/PfauLabs/jakiri) for Java.
 
 ## Get started
 
@@ -18,28 +19,28 @@ The `onemorelint` plugin teaches Claude Code, Codex and Antigravity to run the O
 **Claude Code**
 
 ```bash
-claude plugin install onemorelint --marketplace OneMoreLint/agent-plugins
+claude plugin install onemorelint --marketplace PfauLabs/agent-plugins
 ```
 
 Or in a session:
 
 ```
-/plugin marketplace add OneMoreLint/agent-plugins
+/plugin marketplace add PfauLabs/agent-plugins
 /plugin install onemorelint@onemorelint
 ```
 
 **Codex**
 
 ```bash
-codex plugin marketplace add OneMoreLint/agent-plugins && codex plugin add onemorelint@onemorelint
+codex plugin marketplace add PfauLabs/agent-plugins && codex plugin add onemorelint@onemorelint
 ```
 
-In a session: `/plugins`, then Add Marketplace, `OneMoreLint/agent-plugins`, and `onemorelint`.
+In a session: `/plugins`, then Add Marketplace, `PfauLabs/agent-plugins`, and `onemorelint`.
 
 **Antigravity**
 
 ```bash
-agy plugin install https://github.com/OneMoreLint/agent-plugins
+agy plugin install https://github.com/PfauLabs/agent-plugins
 ```
 
 **Other agents** that read [Agent Skills](https://agentskills.io): copy `skills/setup` and `skills/lint` into the agent's skills directory, such as `.agents/skills/` in your project.
@@ -56,7 +57,7 @@ Run it again later to update. It compares each install with the latest release a
 
 ### 3. Keep coding
 
-After the agent changes TypeScript, Rust or Kotlin code, it runs the linter and works through the findings without being asked. To run it yourself:
+After the agent changes TypeScript, Rust, Kotlin or Java code, it runs the linter and works through the findings without being asked. To run it yourself:
 
 | Claude Code, Antigravity | Codex |
 |---|---|

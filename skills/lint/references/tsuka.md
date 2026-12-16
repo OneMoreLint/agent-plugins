@@ -26,4 +26,4 @@ The comment covers the next line of code (past blank lines, comments and decorat
 ## Reference
 
 - Config: `tsuka.toml` in the project directory.
-- Rules: https://github.com/OneMoreLint/tsuka/tree/main/docs/rules
+- Rules: https://github.com/PfauLabs/tsuka/tree/main/docs/rules

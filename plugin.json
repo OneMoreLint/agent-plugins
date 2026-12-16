@@ -1,11 +1,11 @@
 {
   "name": "onemorelint",
   "displayName": "OneMoreLint",
-  "version": "0.1.4",
-  "description": "Run the OneMoreLint linters (tsuka for TypeScript, korsai for Rust, kotachi for Kotlin) and fix what they find.",
-  "author": { "name": "OneMoreLint", "url": "https://github.com/OneMoreLint" },
-  "homepage": "https://github.com/OneMoreLint/agent-plugins",
-  "repository": "https://github.com/OneMoreLint/agent-plugins",
+  "version": "0.1.5",
+  "description": "Run the OneMoreLint linters (tsuka for TypeScript, korsai for Rust, kotachi for Kotlin, jakiri for Java) and fix what they find.",
+  "author": { "name": "Pfau Labs", "url": "https://github.com/PfauLabs" },
+  "homepage": "https://github.com/PfauLabs/agent-plugins",
+  "repository": "https://github.com/PfauLabs/agent-plugins",
   "license": "MIT",
-  "keywords": ["lint", "typescript", "rust", "kotlin", "ai-slop"]
+  "keywords": ["lint", "typescript", "rust", "kotlin", "java", "ai-slop"]
 }

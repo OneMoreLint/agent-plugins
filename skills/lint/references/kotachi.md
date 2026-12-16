@@ -2,7 +2,7 @@
 
 ## Run
 
-If `settings.gradle(.kts)` applies the `io.github.onemorelint.kotachi` plugin, run kotachi through Gradle:
+If `settings.gradle(.kts)` applies the `io.pfaulabs.kotachi` plugin, run kotachi through Gradle:
 
 ```bash
 ./gradlew kotachiCheck --format=json --output=build/kotachi.json
@@ -46,4 +46,4 @@ The comment covers the next line of code (past blank lines, comments and annotat
 ## Reference
 
 - Config: the `kotachi { }` block in `settings.gradle(.kts)` with the plugin, or `kotachi.toml` at the build root.
-- Rules: https://github.com/OneMoreLint/kotachi/tree/main/docs/rules
+- Rules: https://github.com/PfauLabs/kotachi/tree/main/docs/rules

@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        For a finding that is wrong, report it to the linter instead: [tsuka](https://github.com/OneMoreLint/tsuka/issues/new?template=false-positive.yml), [korsai](https://github.com/OneMoreLint/korsai/issues/new?template=false-positive.yml) or [kotachi](https://github.com/OneMoreLint/kotachi/issues/new?template=false-positive.yml).
+        For a finding that is wrong, report it to the linter instead: [tsuka](https://github.com/PfauLabs/tsuka/issues/new?template=false-positive.yml), [korsai](https://github.com/PfauLabs/korsai/issues/new?template=false-positive.yml), [kotachi](https://github.com/PfauLabs/kotachi/issues/new?template=false-positive.yml) or [jakiri](https://github.com/PfauLabs/jakiri/issues/new?template=false-positive.yml).
 
   - type: dropdown
     id: agent
@@ -42,7 +42,7 @@ body:
     id: linter
     attributes:
       label: Linter and version
-      description: "Output of `tsuka --version`, `korsai --version` or `kotachi --version`."
+      description: "Output of `tsuka --version`, `korsai --version`, `kotachi --version` or `jakiri --version`."
       placeholder: "tsuka 0.2.0"
     validations:
       required: true

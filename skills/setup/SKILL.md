@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Install or update a OneMoreLint linter in this project and check that it runs. tsuka for TypeScript, korsai for Rust, kotachi for Kotlin. Use when the user asks to install, add, set up, update or upgrade tsuka, korsai, kotachi or OneMoreLint, or invokes this skill, optionally with a linter name.
+description: Install or update a OneMoreLint linter in this project and check that it runs. tsuka for TypeScript, korsai for Rust, kotachi for Kotlin, jakiri for Java. Use when the user asks to install, add, set up, update or upgrade tsuka, korsai, kotachi, jakiri or OneMoreLint, or invokes this skill, optionally with a linter name.
 ---
 
 # Set up OneMoreLint
@@ -9,15 +9,16 @@ The user asked for the setup, so install what is missing without asking again. S
 
 ## 1. Pick the linters
 
-If the request names a linter (`tsuka`, `korsai` or `kotachi`), set up that one. Otherwise set up every linter the project needs:
+If the request names a linter (`tsuka`, `korsai`, `kotachi` or `jakiri`), set up that one. Otherwise set up every linter the project needs:
 
 | The project has | Linter |
 |---|---|
 | `tsconfig.json` | tsuka |
 | `Cargo.toml` | korsai |
-| `settings.gradle(.kts)` or `build.gradle(.kts)` | kotachi |
+| `settings.gradle(.kts)` or `build.gradle(.kts)` with Kotlin | kotachi |
+| `settings.gradle(.kts)` or `build.gradle(.kts)` with Java | jakiri |
 
-If none of these files is there, tell the user that OneMoreLint covers TypeScript, Rust and Kotlin, and stop.
+If none of these files is there, tell the user that OneMoreLint covers TypeScript, Rust, Kotlin and Java, and stop.
 
 ## 2. Check what is there
 
@@ -26,9 +27,9 @@ For each linter, compare the installed version with the latest release:
 | Linter | Installed | Latest |
 |---|---|---|
 | tsuka | `npx tsuka --version` in the directory with the dev dependency | `npm view @onemorelint/tsuka version` |
-| korsai, kotachi | `<tool> --version` | `curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/OneMoreLint/<tool>/releases/latest`, which ends in `/tag/v<version>` |
+| korsai, kotachi, jakiri | `<tool> --version` | `curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/PfauLabs/<tool>/releases/latest`, which ends in `/tag/v<version>` |
 
-For kotachi, look in `settings.gradle(.kts)` first: if its `plugins { }` block applies `io.github.onemorelint.kotachi`, that is the install, and the version there is the kotachi release it runs.
+For kotachi and jakiri, look in `settings.gradle(.kts)` first: if its `plugins { }` block applies `io.pfaulabs.kotachi` or `io.pfaulabs.jakiri`, that is the install, and the version there is the release it runs.
 
 - Not installed: install it (step 3).
 - Older than the latest release: if the user asked to update, update it (step 4). Otherwise tell the user both versions and ask once, for every linter that is behind, whether to update.
@@ -61,17 +62,23 @@ The Gradle plugin is the better install: the whole team and CI run the version t
 
   ```kotlin
   plugins {
-      id("io.github.onemorelint.kotachi") version "<version>"
+      id("io.pfaulabs.kotachi") version "<version>"
   }
   ```
 
-  In `settings.gradle` write `id 'io.github.onemorelint.kotachi' version '<version>'`. If there is no `plugins { }` block, add one right after `pluginManagement { }`, or at the top of the file when there is none. If `pluginManagement { repositories { } }` lists repositories without `gradlePluginPortal()`, add it there, since the plugin comes from the Gradle Plugin Portal. The plugin is tested on Gradle 8.14 and newer (`./gradlew --version`): on an older Gradle, tell the user and install the command-line tool instead.
+  In `settings.gradle` write `id 'io.pfaulabs.kotachi' version '<version>'`. If there is no `plugins { }` block, add one right after `pluginManagement { }`, or at the top of the file when there is none. If `pluginManagement { repositories { } }` lists repositories without `gradlePluginPortal()`, add it there, since the plugin comes from the Gradle Plugin Portal. The plugin is tested on Gradle 8.14 and newer (`./gradlew --version`): on an older Gradle, tell the user and install the command-line tool instead.
 - **Command-line tool.** Install it as korsai is installed, below.
 
-### korsai, and kotachi without the plugin
+### jakiri
 
-- With Homebrew: `brew install onemorelint/tap/korsai` or `brew install onemorelint/tap/kotachi`.
-- Without it: `curl -LsSf https://github.com/OneMoreLint/<korsai|kotachi>/releases/latest/download/install.sh | sh`. The installer links the tool into `~/.local/bin`. If that directory is not on the `PATH`, call `~/.local/bin/<tool>` for now and tell the user which line to add to their shell profile.
+jakiri needs JDK 21 or newer and a Gradle build: if `java -version` fails or reports an older JDK, tell the user and skip jakiri.
+
+Like kotachi, the Gradle plugin (`io.pfaulabs.jakiri` in `settings.gradle(.kts)`) is the preferred install; ask before editing `settings.gradle(.kts)`, or install the command-line tool below (`brew install PfauLabs/tap/jakiri` or `install.sh`).
+
+### korsai, and kotachi / jakiri without the plugin
+
+- With Homebrew: `brew install PfauLabs/tap/korsai`, `brew install PfauLabs/tap/kotachi` or `brew install PfauLabs/tap/jakiri`.
+- Without it: `curl -LsSf https://github.com/PfauLabs/<korsai|kotachi|jakiri>/releases/latest/download/install.sh | sh`. The installer links the tool into `~/.local/bin`. If that directory is not on the `PATH`, call `~/.local/bin/<tool>` for now and tell the user which line to add to their shell profile.
 - If neither works because the tool has no release, tell the user and skip it.
 
 korsai ships prebuilt for macOS and for Linux with glibc 2.28 or newer, and carries its own `rustc`, so the project needs no nightly toolchain. On Windows or Alpine there is no korsai: tell the user and skip it. kotachi runs wherever the JDK does, and Android builds need the Android SDK (`ANDROID_HOME`), as Gradle itself does.
@@ -79,10 +86,10 @@ korsai ships prebuilt for macOS and for Linux with glibc 2.28 or newer, and carr
 ## 4. Update
 
 - tsuka: install `@onemorelint/tsuka@latest` with the command from the table in step 3, such as `npm install -D @onemorelint/tsuka@latest`. A `^0.x` range in `package.json` never reaches the next minor version, so `npm update` is not enough.
-- kotachi as a Gradle plugin: change the version in `settings.gradle(.kts)`.
-- korsai and kotachi: if `brew list <tool>` succeeds, run `brew update && brew upgrade onemorelint/tap/<tool>`. Otherwise run the installer from step 3 again. It replaces its earlier install.
+- kotachi or jakiri as a Gradle plugin: change the version in `settings.gradle(.kts)`.
+- korsai, kotachi and jakiri: if `brew list <tool>` succeeds, run `brew update && brew upgrade PfauLabs/tap/<tool>`. Otherwise run the installer from step 3 again. It replaces its earlier install.
 
-Before you cross a minor version, such as 0.2 to 0.3, read the `Changed` section of the new releases at `https://github.com/OneMoreLint/<tool>/releases`. If the project's scripts or CI use a flag or an output field that changed, tell the user what to adjust.
+Before you cross a minor version, such as 0.2 to 0.3, read the `Changed` section of the new releases at `https://github.com/PfauLabs/<tool>/releases`. If the project's scripts or CI use a flag or an output field that changed, tell the user what to adjust.
 
 ## 5. Check that it runs
 
@@ -93,6 +100,8 @@ npx tsuka check <dir> --format json      # or npx @onemorelint/tsuka without the
 korsai check <workspace> --format json
 kotachi check <build-root> --format json
 ./gradlew kotachiCheck                   # kotachi as a Gradle plugin
+jakiri check <build-root> --format json
+./gradlew jakiriCheck                    # jakiri as a Gradle plugin
 ```
 
 - Exit `0` or `1`: the setup works. `1` only means there are findings. Through Gradle, `kotachi found problems` fails the build the same way and also means the setup works.
