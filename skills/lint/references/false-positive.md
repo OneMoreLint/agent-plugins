@@ -27,7 +27,7 @@ Body, with these headings in this order, because they match the form's fields:
 
 ### Reproduction
 
-```<typescript|rust|kotlin>
+```<typescript|rust|kotlin|java>
 // <path>
 <code>
 ```
@@ -43,7 +43,7 @@ Body, with these headings in this order, because they match the form's fields:
 <which evidence line is false and what the code really does, or what breaks when the fix is applied>
 ~~~
 
-For korsai, add `### Rust toolchain` after the version when the project pins one. For kotachi, add `### JDK and Kotlin` with the output of `java -version` and the build's Kotlin version.
+For korsai, add `### Rust toolchain` after the version when the project pins one. For kotachi, add `### JDK and Kotlin` with the output of `java -version` and the build's Kotlin version. For jakiri, add `### JDK and Gradle` with the output of `java -version` and `./gradlew --version`.
 
 Show the user the title and the body, and file it only after they approve this text.
 
@@ -60,7 +60,7 @@ Give the user the issue URL that it prints.
 Without `gh`, or when it is not logged in, give the user the title and the body to paste, and this link, which opens the form with the rule and version filled in (URL-encode the values):
 
 ```
-https://github.com/OneMoreLint/<tool>/issues/new?template=false-positive.yml&title=<title>&rule=<rule>&version=<version>
+https://github.com/PfauLabs/<tool>/issues/new?template=false-positive.yml&title=<title>&rule=<rule>&version=<version>
 ```
 
 Once the issue exists, add its URL to the suppression's reason, so the comment can go when a fixed release ships.

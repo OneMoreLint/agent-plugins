@@ -56,4 +56,4 @@ The comment covers the next line of code (past blank lines, comments and attribu
 ## Reference
 
 - Config: `[workspace.metadata.korsai]` in the root `Cargo.toml` (`[package.metadata.korsai]` in a single package).
-- Rules: https://github.com/OneMoreLint/korsai/tree/main/docs/rules
+- Rules: https://github.com/PfauLabs/korsai/tree/main/docs/rules

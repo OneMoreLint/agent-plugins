@@ -1,11 +1,11 @@
 ---
 name: lint
-description: Run the OneMoreLint whole-program linters and act on their findings. tsuka checks TypeScript, korsai checks Rust and kotachi checks Kotlin, for AI slop such as hollow wrappers, overwide contracts, copy-pasted logic, dead code, leaked state and import cycles. Use after changing TypeScript, Rust or Kotlin code and before saying the work is done, when the user asks to lint for slop or structure, or when output from tsuka, korsai or kotachi shows up.
+description: Run the OneMoreLint whole-program linters and act on their findings. tsuka checks TypeScript, korsai checks Rust, kotachi checks Kotlin and jakiri checks Java, for AI slop such as hollow wrappers, overwide contracts, copy-pasted logic, dead code, leaked state and import cycles. Use after changing TypeScript, Rust, Kotlin or Java code and before saying the work is done, when the user asks to lint for slop or structure, or when output from tsuka, korsai, kotachi or jakiri shows up.
 ---
 
 # OneMoreLint
 
-tsuka, korsai and kotachi share one output contract, so the loop below works for all three. Each finding says what is wrong (`evidence`), what to change (`fix`) and when the code is fine as it is (`legit_if`).
+tsuka, korsai, kotachi and jakiri share one output contract, so the loop below works for all four. Each finding says what is wrong (`evidence`), what to change (`fix`) and when the code is fine as it is (`legit_if`).
 
 ## 1. Pick the linter
 
@@ -13,7 +13,8 @@ tsuka, korsai and kotachi share one output contract, so the loop below works for
 |---|---|---|
 | `tsconfig.json` | tsuka | [references/tsuka.md](references/tsuka.md) |
 | `Cargo.toml` | korsai | [references/korsai.md](references/korsai.md) |
-| `settings.gradle(.kts)` or `build.gradle(.kts)` | kotachi | [references/kotachi.md](references/kotachi.md) |
+| `settings.gradle(.kts)` or `build.gradle(.kts)` with Kotlin | kotachi | [references/kotachi.md](references/kotachi.md) |
+| `settings.gradle(.kts)` or `build.gradle(.kts)` with Java | jakiri | [references/jakiri.md](references/jakiri.md) |
 
 A repo with several languages gets one run per linter, each on its own project root. Read the reference file before the first run: it says how to invoke the tool and what is particular to it. If the linter is not installed and the reference file has no way to run it without installing, ask the user whether to install it, then follow this plugin's `setup` skill.
 
@@ -48,7 +49,7 @@ Close a finding with a real fix, a suppression with a true reason, or a question
 - moving code under a path the linter skips (`generated/`, `vendor/`, test directories), or marking it `@generated`;
 - looser types (`any`, `unknown`, `Any`) or casts that hide what the checker sees;
 - replacing a check that only a bug can fail (an index, an `unwrap`, a `!!`) with code that skips that case or takes a default: the bug goes quiet instead of away;
-- `--only`, `--ignore`, `--profile` or `--baseline` without the user asking, or an edit to `tsuka.toml`, kotachi's settings (`kotachi.toml`, or the `kotachi { }` block in `settings.gradle(.kts)`) or korsai's settings (`[workspace.metadata.korsai]` in `Cargo.toml`);
+- `--only`, `--ignore`, `--profile` or `--baseline` without the user asking, or an edit to `tsuka.toml`, kotachi's settings (`kotachi.toml`, or the `kotachi { }` block in `settings.gradle(.kts)`), jakiri's settings (`jakiri.toml`, or the `jakiri { }` block in `settings.gradle(.kts)`) or korsai's settings (`[workspace.metadata.korsai]` in `Cargo.toml`);
 - a suppression whose reason is made up, vague ("needed", "intentional") or only restates the rule.
 
 If the honest fix is too big for now, say so and leave the finding open.
