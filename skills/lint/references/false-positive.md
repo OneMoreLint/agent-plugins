@@ -52,7 +52,7 @@ Show the user the title and the body, and file it only after they approve this t
 If `gh auth status` succeeds, write the body to a temporary file and run:
 
 ```bash
-gh issue create --repo OneMoreLint/<tool> --title "<title>" --body-file <file>
+gh issue create --repo PfauLabs/<tool> --title "<title>" --body-file <file>
 ```
 
 Give the user the issue URL that it prints.

@@ -1,9 +1,9 @@
 ---
 name: lint
-description: Run the OneMoreLint whole-program linters and act on their findings. tsuka checks TypeScript, korsai checks Rust, kotachi checks Kotlin and jakiri checks Java, for AI slop such as hollow wrappers, overwide contracts, copy-pasted logic, dead code, leaked state and import cycles. Use after changing TypeScript, Rust, Kotlin or Java code and before saying the work is done, when the user asks to lint for slop or structure, or when output from tsuka, korsai, kotachi or jakiri shows up.
+description: Run the Pfau Labs whole-program linters and act on their findings. tsuka checks TypeScript, korsai checks Rust, kotachi checks Kotlin and jakiri checks Java, for AI slop such as hollow wrappers, overwide contracts, copy-pasted logic, dead code, leaked state and import cycles. Use after changing TypeScript, Rust, Kotlin or Java code and before saying the work is done, when the user asks to lint for slop or structure, or when output from tsuka, korsai, kotachi or jakiri shows up.
 ---
 
-# OneMoreLint
+# Deslop Linters
 
 tsuka, korsai, kotachi and jakiri share one output contract, so the loop below works for all four. Each finding says what is wrong (`evidence`), what to change (`fix`) and when the code is fine as it is (`legit_if`).
 

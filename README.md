@@ -1,7 +1,7 @@
-# OneMoreLint agent plugins
+# Deslop Linters agent plugins
 
 <p>
-  <a href="https://github.com/PfauLabs/agent-plugins/actions/workflows/ci.yml"><img src="https://github.com/PfauLabs/agent-plugins/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/PfauLabs/linters-agent-plugins/actions/workflows/ci.yml"><img src="https://github.com/PfauLabs/linters-agent-plugins/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="#get-started"><img src="https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Codex%20%7C%20Antigravity-8a63d2" alt="Claude Code, Codex and Antigravity"></a>
   <a href="https://www.npmjs.com/package/@onemorelint/tsuka"><img src="https://img.shields.io/npm/v/@onemorelint/tsuka?label=tsuka" alt="tsuka on npm"></a>
   <a href="https://github.com/PfauLabs/korsai/releases/latest"><img src="https://img.shields.io/github/v/release/PfauLabs/korsai?label=korsai" alt="korsai release"></a>
@@ -10,7 +10,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
 
-The `onemorelint` plugin teaches Claude Code, Codex and Antigravity to run the OneMoreLint linters and fix what they find: [tsuka](https://github.com/PfauLabs/tsuka) for TypeScript, [korsai](https://github.com/PfauLabs/korsai) for Rust, [kotachi](https://github.com/PfauLabs/kotachi) for Kotlin and [jakiri](https://github.com/PfauLabs/jakiri) for Java.
+The `deslop-linters` plugin teaches Claude Code, Codex and Antigravity to run the Pfau Labs whole-program linters and fix what they find: [tsuka](https://github.com/PfauLabs/tsuka) for TypeScript, [korsai](https://github.com/PfauLabs/korsai) for Rust, [kotachi](https://github.com/PfauLabs/kotachi) for Kotlin and [jakiri](https://github.com/PfauLabs/jakiri) for Java.
 
 ## Get started
 
@@ -19,28 +19,28 @@ The `onemorelint` plugin teaches Claude Code, Codex and Antigravity to run the O
 **Claude Code**
 
 ```bash
-claude plugin install onemorelint --marketplace PfauLabs/agent-plugins
+claude plugin install deslop-linters --marketplace PfauLabs/linters-agent-plugins
 ```
 
 Or in a session:
 
 ```
-/plugin marketplace add PfauLabs/agent-plugins
-/plugin install onemorelint@onemorelint
+/plugin marketplace add PfauLabs/linters-agent-plugins
+/plugin install deslop-linters@deslop-linters
 ```
 
 **Codex**
 
 ```bash
-codex plugin marketplace add PfauLabs/agent-plugins && codex plugin add onemorelint@onemorelint
+codex plugin marketplace add PfauLabs/linters-agent-plugins && codex plugin add deslop-linters@deslop-linters
 ```
 
-In a session: `/plugins`, then Add Marketplace, `PfauLabs/agent-plugins`, and `onemorelint`.
+In a session: `/plugins`, then Add Marketplace, `PfauLabs/linters-agent-plugins`, and `deslop-linters`.
 
 **Antigravity**
 
 ```bash
-agy plugin install https://github.com/PfauLabs/agent-plugins
+agy plugin install https://github.com/PfauLabs/linters-agent-plugins
 ```
 
 **Other agents** that read [Agent Skills](https://agentskills.io): copy `skills/setup` and `skills/lint` into the agent's skills directory, such as `.agents/skills/` in your project.
@@ -49,9 +49,9 @@ agy plugin install https://github.com/PfauLabs/agent-plugins
 
 | Claude Code, Antigravity | Codex |
 |---|---|
-| `/onemorelint:setup` | `$onemorelint:setup` |
+| `/deslop-linters:setup` | `$deslop-linters:setup` |
 
-The agent finds the languages in the project, installs each linter it needs (tsuka as a dev dependency, kotachi as a Gradle plugin if you agree to the change in `settings.gradle.kts`, korsai and kotachi otherwise with Homebrew or their installer) and runs it once. `/onemorelint:setup tsuka` (`$onemorelint:setup tsuka` in Codex) sets up one linter.
+The agent finds the languages in the project, installs each linter it needs (tsuka as a dev dependency, kotachi and jakiri as Gradle plugins if you agree to the change in `settings.gradle.kts`, or korsai, kotachi and jakiri with Homebrew or their installer) and runs it once. `/deslop-linters:setup tsuka` (`$deslop-linters:setup tsuka` in Codex) sets up one linter.
 
 Run it again later to update. It compares each install with the latest release and asks before it updates.
 
@@ -61,7 +61,7 @@ After the agent changes TypeScript, Rust, Kotlin or Java code, it runs the linte
 
 | Claude Code, Antigravity | Codex |
 |---|---|
-| `/onemorelint:lint` | `$onemorelint:lint` |
+| `/deslop-linters:lint` | `$deslop-linters:lint` |
 
 ## What the agent does with a finding
 

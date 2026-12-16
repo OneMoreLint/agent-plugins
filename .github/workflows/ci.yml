@@ -21,7 +21,7 @@ jobs:
               exit 1
             fi
           done
-          entry=$(jq -c '.plugins[] | select(.name == "onemorelint") | [.name, .description]' .claude-plugin/marketplace.json)
+          entry=$(jq -c '.plugins[] | select(.name == "deslop-linters") | [.name, .description]' .claude-plugin/marketplace.json)
           expected=$(jq -c '[.name, .description]' plugin.json)
           if [ "$entry" != "$expected" ]; then
             echo "the marketplace entry disagrees with plugin.json: $entry vs $expected"

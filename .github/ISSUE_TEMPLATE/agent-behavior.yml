@@ -76,7 +76,7 @@ body:
     attributes:
       label: Before you submit
       options:
-        - label: "I am on the latest plugin version (`claude plugin update onemorelint`, or reinstall in Codex and Antigravity)."
+        - label: "I am on the latest plugin version (`claude plugin update deslop-linters`, or reinstall in Codex and Antigravity)."
           required: true
         - label: "The code and transcript here are mine to share. Issues are public."
           required: true

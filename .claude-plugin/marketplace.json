@@ -1,12 +1,12 @@
 {
-  "name": "onemorelint",
-  "description": "Agent plugins for the OneMoreLint linters",
+  "name": "deslop-linters",
+  "description": "Agent plugins for the Pfau Labs linters",
   "owner": { "name": "Pfau Labs", "url": "https://github.com/PfauLabs" },
   "plugins": [
     {
-      "name": "onemorelint",
+      "name": "deslop-linters",
       "source": "./",
-      "description": "Run the OneMoreLint linters (tsuka for TypeScript, korsai for Rust, kotachi for Kotlin, jakiri for Java) and fix what they find."
+      "description": "Run the Pfau Labs linters (tsuka for TypeScript, korsai for Rust, kotachi for Kotlin, jakiri for Java) and fix what they find."
     }
   ]
 }

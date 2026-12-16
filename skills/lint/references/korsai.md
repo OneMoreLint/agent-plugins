@@ -43,7 +43,7 @@ So before asking whether the panic can fire, ask which shape would let the compi
 
 Return an `Option` or a `Result` only where input from outside can fail the check. Replacing an index that cannot miss with a `get` that skips or takes a default games the linter: the bug the panic would have shown still happens, silently.
 
-Suppress only where the reason cannot live in a type: a contract of another crate, or a constant the code parses at run time. The one accessor where an index type meets its `Vec` is such a place too, with the reason that only `push` constructs the index. A check elsewhere in the code is a reason to reshape it. The rule's page lists the checks korsai already follows: https://github.com/OneMoreLint/korsai/blob/main/docs/rules/panic-reachable-from-pub.md
+Suppress only where the reason cannot live in a type: a contract of another crate, or a constant the code parses at run time. The one accessor where an index type meets its `Vec` is such a place too, with the reason that only `push` constructs the index. A check elsewhere in the code is a reason to reshape it. The rule's page lists the checks korsai already follows: https://github.com/PfauLabs/korsai/blob/main/docs/rules/panic-reachable-from-pub.md
 
 ## Suppressing
 

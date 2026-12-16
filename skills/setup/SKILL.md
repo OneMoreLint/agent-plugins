@@ -1,9 +1,9 @@
 ---
 name: setup
-description: Install or update a OneMoreLint linter in this project and check that it runs. tsuka for TypeScript, korsai for Rust, kotachi for Kotlin, jakiri for Java. Use when the user asks to install, add, set up, update or upgrade tsuka, korsai, kotachi, jakiri or OneMoreLint, or invokes this skill, optionally with a linter name.
+description: Install or update a Pfau Labs whole-program linter in this project and check that it runs. tsuka for TypeScript, korsai for Rust, kotachi for Kotlin, jakiri for Java. Use when the user asks to install, add, set up, update or upgrade tsuka, korsai, kotachi, jakiri or deslop-linters, or invokes this skill, optionally with a linter name.
 ---
 
-# Set up OneMoreLint
+# Set up linters
 
 The user asked for the setup, so install what is missing without asking again. Stop and ask only where a step below says to.
 
@@ -18,7 +18,7 @@ If the request names a linter (`tsuka`, `korsai`, `kotachi` or `jakiri`), set up
 | `settings.gradle(.kts)` or `build.gradle(.kts)` with Kotlin | kotachi |
 | `settings.gradle(.kts)` or `build.gradle(.kts)` with Java | jakiri |
 
-If none of these files is there, tell the user that OneMoreLint covers TypeScript, Rust, Kotlin and Java, and stop.
+If none of these files is there, tell the user that these linters cover TypeScript, Rust, Kotlin and Java, and stop.
 
 ## 2. Check what is there
 
@@ -115,5 +115,5 @@ Tell the user, in a few lines:
 
 - which linters you installed or updated, the versions (from and to, for an update), and where (dev dependency, Gradle plugin, Homebrew, `~/.local/bin`);
 - how many findings the first run reported, grouped by rule;
-- that the `lint` skill of this plugin works through them (`/onemorelint:lint` in Claude Code);
+- that the `lint` skill of this plugin works through them (`/deslop-linters:lint` in Claude Code);
 - if an existing codebase has many findings: a baseline (`--write-baseline <file>`, `--write-baseline=<file>` for `kotachiCheck`) accepts the current ones, so that only new findings fail. Write one only if the user says so.
