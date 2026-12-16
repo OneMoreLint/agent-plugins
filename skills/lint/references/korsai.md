@@ -23,6 +23,28 @@ korsai fix <workspace>
 
 It edits many files at once, so run it only when the user asks for the findings to be fixed, not as part of a smaller task. It refuses uncommitted changes: ask the user to commit or stash, or ask before passing `--allow-dirty`. `--dry-run` reports what it would change. Afterwards review the diff with git and run the tests: a build is not proof that behavior stayed the same.
 
+## Panics: let the compiler hold the bound
+
+`panic-reachable-from-pub` reports an `unwrap`, `expect`, index or panicking call that a public function reaches. Many of them guard a fact the code already knows: two lists have one length, a search found the item, a slice is not empty. The panic cannot fire today, so the finding looks like noise. The fact still lives only in the author's head, and the next change can break it without a word from the compiler. Rust checks such a fact once the code states it in its shape, and then the panic and the finding are both gone.
+
+So before asking whether the panic can fire, ask which shape would let the compiler see why it cannot:
+
+| The code knows | Write it as |
+|---|---|
+| two lists have one length (`a[i]`, `b[i]`) | `a.iter().zip(&b)` |
+| a position found earlier still points at the item | carry the item (`&T`, `&mut T`); a function that finds it returns the item, not its index |
+| the slice is not empty (`v[0]`, `&v[1..]`) | `split_first`, `first`, `let [first, rest @ ..] = v` |
+| counts add up to the length (`&v[at..at + n]`) | take runs off the front with `split_at_checked(n)`; fail once if they do not add up |
+| neighbours with one key form a group | `chunk_by` |
+| the item to remove is the one that matched (`v.remove(i)`) | `extract_if` |
+| `names[i]` and `prices[i]` describe one thing | one `Vec` of a struct |
+| an index into a list the code owns and only grows | an index type that only the `push` adding the item constructs |
+| an `Option` is always `Some` in one state | an enum whose variant for that state holds the value |
+
+Return an `Option` or a `Result` only where input from outside can fail the check. Replacing an index that cannot miss with a `get` that skips or takes a default games the linter: the bug the panic would have shown still happens, silently.
+
+Suppress only where the reason cannot live in a type: a contract of another crate, or a constant the code parses at run time. The one accessor where an index type meets its `Vec` is such a place too, with the reason that only `push` constructs the index. A check elsewhere in the code is a reason to reshape it. The rule's page lists the checks korsai already follows: https://github.com/OneMoreLint/korsai/blob/main/docs/rules/panic-reachable-from-pub.md
+
 ## Suppressing
 
 ```rust
