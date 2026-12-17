@@ -73,7 +73,7 @@ The Gradle plugin is the better install: the whole team and CI run the version t
 
 jakiri needs JDK 21 or newer and a Gradle build: if `java -version` fails or reports an older JDK, tell the user and skip jakiri.
 
-Like kotachi, the Gradle plugin (`io.pfaulabs.jakiri` in `settings.gradle(.kts)`) is the preferred install; ask before editing `settings.gradle(.kts)`, or install the command-line tool below (`brew install PfauLabs/tap/jakiri` or `install.sh`).
+Like kotachi, the Gradle plugin (`io.pfaulabs.jakiri` in `settings.gradle(.kts)`, compatible with Configuration Cache and Isolated Projects) is the preferred install; ask before editing `settings.gradle(.kts)`, or install the command-line tool below (`brew install PfauLabs/tap/jakiri` or `install.sh`).
 
 ### korsai, and kotachi / jakiri without the plugin
 
@@ -104,8 +104,8 @@ jakiri check <build-root> --format json
 ./gradlew jakiriCheck                    # jakiri as a Gradle plugin
 ```
 
-- Exit `0` or `1`: the setup works. `1` only means there are findings. Through Gradle, `kotachi found problems` fails the build the same way and also means the setup works.
-- Exit `2`: the tool could not run. Read stderr. For korsai and kotachi this is usually a build that does not compile, and their first run takes about as long as a build. Fix what is in the way if it is part of the setup. If the project itself is broken, tell the user and stop.
+- Exit `0` or `1`: the setup works. `1` only means there are findings. Through Gradle, `kotachi found problems` or `jakiri check failed with exit code 1` fail the build the same way and also mean the setup works.
+- Exit `2`: the tool could not run. Read stderr. For korsai, kotachi and jakiri this is usually a build that does not compile, and their first run takes about as long as a build. Fix what is in the way if it is part of the setup. If the project itself is broken, tell the user and stop.
 
 Do not fix findings here.
 
@@ -116,4 +116,4 @@ Tell the user, in a few lines:
 - which linters you installed or updated, the versions (from and to, for an update), and where (dev dependency, Gradle plugin, Homebrew, `~/.local/bin`);
 - how many findings the first run reported, grouped by rule;
 - that the `lint` skill of this plugin works through them (`/deslop-linters:lint` in Claude Code);
-- if an existing codebase has many findings: a baseline (`--write-baseline <file>`, `--write-baseline=<file>` for `kotachiCheck`) accepts the current ones, so that only new findings fail. Write one only if the user says so.
+- if an existing codebase has many findings: a baseline (`--write-baseline <file>`, `--write-baseline=<file>` for `kotachiCheck` and `jakiriCheck`) accepts the current ones, so that only new findings fail. Write one only if the user says so.

@@ -8,7 +8,7 @@ If `settings.gradle(.kts)` applies the `io.pfaulabs.jakiri` plugin, run jakiri t
 ./gradlew jakiriCheck --format=json --output=build/jakiri.json
 ```
 
-Then read `build/jakiri.json`. Gradle fails the build when there are findings (exit `1`) or when jakiri cannot run (exit `2`). Gradle keeps `--profile` and `--dry-run` for itself, so the plugin's options are `--rule-profile` and, for `jakiriFix`, `--preview`; the others are the CLI's, written as `--only=<rules>`.
+Then read `build/jakiri.json`. Gradle fails the build with `jakiri check failed with exit code 1` when there are `warning` or `error` findings, and `exit code 2` when jakiri cannot run. `info`-severity findings do not fail the build or the CLI exit code, but are still written to the JSON report. Gradle keeps `--profile` and `--dry-run` for itself, so the plugin's options are `--rule-profile` and, for `jakiriFix`, `--preview`; the others are the CLI's, written as `--only=<rules>` or `--ignore-profile=<profiles>`.
 
 Without the plugin, run the command-line tool:
 
@@ -22,7 +22,10 @@ jakiri check <build-root> --format json
 
 - jakiri loads the Gradle model via an ephemeral init script and analyzes Java 8+ builds (up to the host JDK version) using `javac` (`JavacTask` + `Trees` API). It requires JDK 21+ to run. If the code does not compile, it lists the compiler errors and exits with `2`: fix the build first.
 - Maven (`pom.xml`-only) builds are not supported (exit `2`).
-- It runs every rule unless the settings choose a profile or rules. The `slop` profile holds the most precise ones; `architecture` holds the disputable ones and `experimental` the ones still being tuned, so read their `legit_if` closely.
+- It runs every rule unless the settings choose a profile or rules. The `slop` profile holds the highest-precision rules (including `class-could-be-record` on Java 16+); `architecture` holds structural and visibility rules; `lombok` activates automatically only on modules with Lombok on the annotation processor path; `experimental` holds rules still being tuned, so read their `legit_if` closely.
+- `lombok-accessor`, `lombok-standard-methods` and `lombok-builder` report at `info` severity and never fail the exit code on their own. Apply straightforward ones in files you are already changing; do not churn unrelated files or add suppressions just to silence `info` suggestions. Prefer a Java `record` over Lombok `@Value`, and `@RequiredArgsConstructor` over `@AllArgsConstructor`, as the findings suggest.
+- In mixed Java + Kotlin/Groovy/Scala builds, `jakiriModel` compiles sibling non-Java sources and scans their `.class` bytecode so cross-language callers do not trigger false positives.
+- Per-unit analysis facts are cached on disk by source and classpath ABI; if an unusual annotation processor generates code that jakiri skipped, retry with `JAKIRI_FULL_AP=1` (or `JAKIRI_NO_CACHE=1` to bypass the cache).
 
 ## Mechanical fixes
 
