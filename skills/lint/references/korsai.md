@@ -11,7 +11,7 @@ korsai check <workspace> --format json
 ## What to know
 
 - korsai compiles the workspace with rustc in its own cache, `target/korsai`, and never changes the project. The first run takes about as long as a build. If the workspace does not compile, korsai prints rustc's errors and exits with `2`: fix the build first.
-- It checks one configuration: the host target with the features Cargo enables. Pass the project's usual `--features`, `--all-features` or `--target` when code behind them matters. `--exclude <packages>` leaves workspace packages out, such as `fuzz` or `xtask`, but only use it for packages that are not the project's own code.
+- It checks one configuration: the host target with the features Cargo enables. Pass the project's usual `--features`, `--all-features` or `--target` when code behind them matters. `--exclude <packages>` leaves workspace packages out, such as `fuzz` (an `xtask` package is skipped by default), but only use it for packages that are not the project's own code.
 
 ## Mechanical fixes
 
@@ -43,7 +43,16 @@ So before asking whether the panic can fire, ask which shape would let the compi
 
 Return an `Option` or a `Result` only where input from outside can fail the check. Replacing an index that cannot miss with a `get` that skips or takes a default games the linter: the bug the panic would have shown still happens, silently.
 
+For poisoned `Mutex`/`RwLock` findings, read the `lock analysis` line in `evidence` and follow its `fix`: remove panics from the code that runs under the guard, pack ≤ 64-bit scalar state into an atomic, or move state into an owning task behind a channel. Never silence a poisoned lock by switching to `if let Ok(g) = m.lock()` without an `else` (`silent-error` catches that too), and do not swap in `parking_lot` or `PoisonError::into_inner` without asking the user.
+
 Suppress only where the reason cannot live in a type: a contract of another crate, or a constant the code parses at run time. The one accessor where an index type meets its `Vec` is such a place too, with the reason that only `push` constructs the index. A check elsewhere in the code is a reason to reshape it. The rule's page lists the checks korsai already follows: https://github.com/PfauLabs/korsai/blob/main/docs/rules/panic-reachable-from-pub.md
+
+## Configuration & crate models
+
+Never edit `[workspace.metadata.korsai]` without asking the user, but suggest these built-in mechanisms when they fit better than repeated inline suppressions:
+
+- **Crate Models (`[workspace.metadata.korsai.models]` or `models = ["..."]`):** korsai ships 42 built-in ecosystem packs (including `tokio`, `madsim`, `tracing`, `parking_lot`, `serde_json`, `sqlx`, `reqwest`, `axum`, `clap`, etc.) that activate automatically from `cargo metadata`. For internal or unmodeled crates, users can declare custom `time_in_test.paused_test_macros`, `panics.infallible`, `silent_error.{normal_err,strict_errors}`, `held_across_await.types`, and more in `[workspace.metadata.korsai.models]`.
+- **Rule options:** `[workspace.metadata.korsai.rules.panic-reachable-from-pub]` supports `allow = ["expect", "poisoned", "assert", "unreachable", "panic", "indexing"]` (where `"expect"` allows non-empty `.expect("...")` while still catching `.unwrap()`) and `ignore_error_types = ["std::sync::PoisonError", ...]`.
 
 ## Suppressing
 
