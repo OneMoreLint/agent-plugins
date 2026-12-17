@@ -26,7 +26,7 @@ For each linter, compare the installed version with the latest release:
 
 | Linter | Installed | Latest |
 |---|---|---|
-| tsuka | `npx tsuka --version` in the directory with the dev dependency | `npm view @onemorelint/tsuka version` |
+| tsuka | `npx tsuka --version` in the directory with the dev dependency | `npm view @pfaulabs/tsuka version` |
 | korsai, kotachi, jakiri | `<tool> --version` | `curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/PfauLabs/<tool>/releases/latest`, which ends in `/tag/v<version>` |
 
 For kotachi and jakiri, look in `settings.gradle(.kts)` first: if its `plugins { }` block applies `io.pfaulabs.kotachi` or `io.pfaulabs.jakiri`, that is the install, and the version there is the release it runs.
@@ -35,22 +35,22 @@ For kotachi and jakiri, look in `settings.gradle(.kts)` first: if its `plugins {
 - Older than the latest release: if the user asked to update, update it (step 4). Otherwise tell the user both versions and ask once, for every linter that is behind, whether to update.
 - Up to date: keep it.
 
-A project without a `package.json` runs tsuka through `npx @onemorelint/tsuka`, which always fetches the latest version, so there is nothing to update.
+A project without a `package.json` runs tsuka through `npx @pfaulabs/tsuka`, which always fetches the latest version, so there is nothing to update.
 
 ## 3. Install
 
 ### tsuka
 
-Add `@onemorelint/tsuka` as a dev dependency, so the whole team and CI run the same version. Use the package manager whose lockfile the project has, in the directory with the `package.json` (the workspace root in a monorepo):
+Add `@pfaulabs/tsuka` as a dev dependency, so the whole team and CI run the same version. Use the package manager whose lockfile the project has, in the directory with the `package.json` (the workspace root in a monorepo):
 
 | Lockfile | Command |
 |---|---|
-| `pnpm-lock.yaml` | `pnpm add -D @onemorelint/tsuka` (`pnpm add -Dw` at a workspace root) |
-| `yarn.lock` | `yarn add -D @onemorelint/tsuka` (Yarn 1 at a workspace root needs `-W`) |
-| `bun.lock` or `bun.lockb` | `bun add -d @onemorelint/tsuka` |
-| `package-lock.json`, or no lockfile | `npm install -D @onemorelint/tsuka` |
+| `pnpm-lock.yaml` | `pnpm add -D @pfaulabs/tsuka` (`pnpm add -Dw` at a workspace root) |
+| `yarn.lock` | `yarn add -D @pfaulabs/tsuka` (Yarn 1 at a workspace root needs `-W`) |
+| `bun.lock` or `bun.lockb` | `bun add -d @pfaulabs/tsuka` |
+| `package-lock.json`, or no lockfile | `npm install -D @pfaulabs/tsuka` |
 
-The package ships native binaries for macOS, Linux (glibc) and Windows, so nothing else is needed. If the project has no `package.json`, install nothing: `npx @onemorelint/tsuka` runs it.
+The package ships native binaries for macOS, Linux (glibc) and Windows, so nothing else is needed. If the project has no `package.json`, install nothing: `npx @pfaulabs/tsuka` runs it.
 
 ### kotachi
 
@@ -85,7 +85,7 @@ korsai ships prebuilt for macOS and for Linux with glibc 2.28 or newer, and carr
 
 ## 4. Update
 
-- tsuka: install `@onemorelint/tsuka@latest` with the command from the table in step 3, such as `npm install -D @onemorelint/tsuka@latest`. A `^0.x` range in `package.json` never reaches the next minor version, so `npm update` is not enough.
+- tsuka: install `@pfaulabs/tsuka@latest` with the command from the table in step 3, such as `npm install -D @pfaulabs/tsuka@latest`. A `^0.x` range in `package.json` never reaches the next minor version, so `npm update` is not enough.
 - kotachi or jakiri as a Gradle plugin: change the version in `settings.gradle(.kts)`.
 - korsai, kotachi and jakiri: if `brew list <tool>` succeeds, run `brew update && brew upgrade PfauLabs/tap/<tool>`. Otherwise run the installer from step 3 again. It replaces its earlier install.
 
@@ -96,7 +96,7 @@ Before you cross a minor version, such as 0.2 to 0.3, read the `Changed` section
 Run the linter once on the project root:
 
 ```bash
-npx tsuka check <dir> --format json      # or npx @onemorelint/tsuka without the dev dependency
+npx tsuka check <dir> --format json      # or npx @pfaulabs/tsuka without the dev dependency
 korsai check <workspace> --format json
 kotachi check <build-root> --format json
 ./gradlew kotachiCheck                   # kotachi as a Gradle plugin
