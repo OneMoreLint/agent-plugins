@@ -6,7 +6,7 @@
 npx tsuka check <dir> --format json
 ```
 
-`<dir>` is the directory with the `tsconfig.json` to check, `.` by default. `npx tsuka` runs the version in the project's devDependencies. Without one, run `npx @onemorelint/tsuka`, which needs no install.
+`<dir>` is the directory with the `tsconfig.json` to check, `.` by default. `npx tsuka` runs the version in the project's devDependencies. Without one, run `npx @pfaulabs/tsuka`, which needs no install.
 
 ## What to know
 

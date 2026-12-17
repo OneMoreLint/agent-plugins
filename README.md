@@ -3,7 +3,7 @@
 <p>
   <a href="https://github.com/PfauLabs/linters-agent-plugins/actions/workflows/ci.yml"><img src="https://github.com/PfauLabs/linters-agent-plugins/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="#get-started"><img src="https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Codex%20%7C%20Antigravity-8a63d2" alt="Claude Code, Codex and Antigravity"></a>
-  <a href="https://www.npmjs.com/package/@onemorelint/tsuka"><img src="https://img.shields.io/npm/v/@onemorelint/tsuka?label=tsuka" alt="tsuka on npm"></a>
+  <a href="https://www.npmjs.com/package/@pfaulabs/tsuka"><img src="https://img.shields.io/npm/v/@pfaulabs/tsuka?label=tsuka" alt="tsuka on npm"></a>
   <a href="https://github.com/PfauLabs/korsai/releases/latest"><img src="https://img.shields.io/github/v/release/PfauLabs/korsai?label=korsai" alt="korsai release"></a>
   <a href="https://github.com/PfauLabs/kotachi/releases/latest"><img src="https://img.shields.io/github/v/release/PfauLabs/kotachi?label=kotachi" alt="kotachi release"></a>
   <a href="https://github.com/PfauLabs/jakiri/releases/latest"><img src="https://img.shields.io/github/v/release/PfauLabs/jakiri?label=jakiri" alt="jakiri release"></a>
