@@ -24,7 +24,7 @@ A repo with several languages gets one run per linter, each on its own project r
 <tool> check <project-root> --format json
 ```
 
-- Exit `0`: no findings. Exit `1`: findings to work through. Exit `2`: the tool could not run. Read stderr, fix the setup as the reference file says, and never treat `2` as clean.
+- Exit `0`: no failing findings (a linter with `info`-severity rules, such as jakiri, can still include `info` suggestions in `findings`). Exit `1`: findings to work through. Exit `2`: the tool could not run. Read stderr, fix the setup as the reference file says, and never treat `2` as clean.
 
 The JSON is one object: `count`, `suppressed`, `baselined`, `findings` and `notes`. Each finding has `rule`, `severity`, `message`, `location` (`file`, `line`, `column`, `end_line`, `end_column`), `evidence`, `fix`, `legit_if`, `suppress` and `docs_url`.
 
@@ -49,7 +49,7 @@ Close a finding with a real fix, a suppression with a true reason, or a question
 - moving code under a path the linter skips (`generated/`, `vendor/`, test directories), or marking it `@generated`;
 - looser types (`any`, `unknown`, `Any`) or casts that hide what the checker sees;
 - replacing a check that only a bug can fail (an index, an `unwrap`, a `!!`) with code that skips that case or takes a default: the bug goes quiet instead of away;
-- `--only`, `--ignore`, `--profile` or `--baseline` without the user asking, or an edit to `tsuka.toml`, kotachi's settings (`kotachi.toml`, or the `kotachi { }` block in `settings.gradle(.kts)`), jakiri's settings (`jakiri.toml`, or the `jakiri { }` block in `settings.gradle(.kts)`) or korsai's settings (`[workspace.metadata.korsai]` in `Cargo.toml`);
+- `--only`, `--ignore`, `--profile`, `--ignore-profile` or `--baseline` without the user asking, or an edit to `tsuka.toml`, kotachi's settings (`kotachi.toml`, or the `kotachi { }` block in `settings.gradle(.kts)`), jakiri's settings (`jakiri.toml`, or the `jakiri { }` block in `settings.gradle(.kts)`) or korsai's settings (`[workspace.metadata.korsai]` in `Cargo.toml`);
 - a suppression whose reason is made up, vague ("needed", "intentional") or only restates the rule.
 
 If the honest fix is too big for now, say so and leave the finding open.
