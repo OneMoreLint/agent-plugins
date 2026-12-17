@@ -41,13 +41,9 @@ It edits many files at once, so run it only when the user asks for the findings 
 
 ## Configuration & library models
 
-Never edit `jakiri.toml` or the `jakiri { }` block in `settings.gradle(.kts)` without asking the user, but suggest these built-in mechanisms when they fit better than repeated inline suppressions:
+Never edit `jakiri.toml` or the `jakiri { }` block in `settings.gradle(.kts)` without asking the user. For custom/internal framework annotations, disabling built-in packs, or excluding non-production modules (`[models.*]`, `[models] files = [...]`, `disable_models`, `meta_annotations`, `exclude` in `jakiri.toml`, or `jakiri { modelsFiles; disableModels; metaAnnotations; exclude }` in `settings.gradle(.kts)`), see the shared JVM models guide in [jvm-models.md](jvm-models.md).
 
-- **Library Models (`[models.*]` in `jakiri.toml`, `[models] files = [...]`, or `jakiri { modelsFiles; disableModels; metaAnnotations }`):** jakiri ships 42 built-in JVM/Kotlin ecosystem packs (covering Spring/Web/Data/AI/Retry, Resilience4j, Kora, Jakarta EE, Micronaut, Quarkus, Hibernate, Jackson, MapStruct, Bukkit/Paper, JUnit, and more) with positive-allowlist root detection and transitive composed meta-annotation resolution (`meta_annotations = "all"` by default). When a project uses custom or internal framework annotations, prefer adding them to `jakiri.toml` (or a model file via `modelsFiles`) instead of per-declaration suppressions:
-  - `[models.roots]` `entry_annotations` (type + all members live, e.g. RPC/event handlers), `instantiated_annotations` (DI beans: type + constructors live while dead `public` methods are still caught), `binding_annotations` (framework-bound fields/accessors), `entry_supertypes`, `member_ref_attributes` (`"fqcn#attr"` reflective member names such as fallback or provider methods), and `expr_ref_attributes` (`"fqcn#attr"` SpEL expressions referencing `@bean.member`, `#root.target.*`, or `T(pkg.Type).*`).
-  - `[models.reflection]` `payload_param_annotations` (reflectively-read DTO parameters exempt from `write-only-state`), `instantiated_supertypes` (kept `public` in `overwide-visibility`), and `proxy_type_annotations` (AOP-proxied bean annotations protecting `public` methods from `overwide-visibility` and `pass-through-layer`).
-  - `[models.async]` `blocking_calls` / `non_blocking_calls` for `blocking-in-async`.
-- **Excluding non-production modules:** `exclude` (`:benchmarks`, `:samples`) skips excluded modules cleanly without resolving their classpaths while preserving liveness for shared production code they call.
+Java-specific notes: `instantiated_supertypes` keeps matching types `public` in `overwide-visibility`, and `proxy_type_annotations` protects `public` methods on AOP-proxied beans from `overwide-visibility` and `pass-through-layer`.
 
 ## Suppressing
 
